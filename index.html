@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Sayoni! ❤️</title>
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Dancing+Script:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;600&family=Rubik:ital,wght@0,300..900;1,300..900&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* Styling for integrated Love Strings Canvas Section */
+    .love-strings-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px 10px;
+      position: relative;
+    }
+    #strings-container {
+      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+      border: 1px solid rgba(255, 117, 143, 0.2);
+      border-radius: 20px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      background: rgba(13, 0, 16, 0.6);
+      backdrop-filter: blur(10px);
+      overflow: hidden;
+      margin: 20px auto;
+    }
+    #strings-container canvas {
+      display: block;
+      touch-action: none;
+      border-radius: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Password Overlay Modal -->
+  <div id="passwordModal" class="modal-overlay">
+    <div class="modal-card">
+      <div class="lock-icon">🔒</div>
+      <h2>A Special Surprise Awaits</h2>
+      <p>Please enter the secret password to unlock your birthday page.</p>
+      
+      <form id="passwordForm" onsubmit="unlockWebsite(event)">
+        <div class="input-group">
+          <input type="password" id="passwordInput" placeholder="Enter Secret Code..." required />
+          <p id="errorMessage" class="error-msg">Incorrect password. Please try again! ❤️</p>
+        </div>
+        <button type="submit" class="btn-primary">Unlock Surprise ✨</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Protected Website Content -->
+  <div id="mainContent" class="content-hidden">
+    
+    <!-- Hero Section -->
+    <header class="hero">
+      <div class="floating-hearts" id="heartsContainer"></div>
+      <div class="hero-text">
+        <span class="badge">Celebrating 21 Wonderful Years</span>
+        <h1>Happy Birthday,<br><span class="highlight">Sayoni</span> 🌸</h1>
+        <p class="subtitle">02 August 2005 – 02 August 2026</p>
+      </div>
+    </header>
+
+    <!-- Interactive Love Strings Canvas Section -->
+    <section class="love-strings-section">
+      <h2 class="section-title">Touch My Feelings ✨</h2>
+      <div id="strings-container"></div>
+    </section>
+
+    <!-- Photo Marquee Section -->
+    <section class="gallery-section">
+      <h2 class="section-title">Precious Moments</h2>
+      <div class="marquee-wrapper">
+        <div class="marquee-track">
+          <!-- Main Photo Set -->
+          <div class="slide"><img src="a.jpg.jpg" alt="Sayoni Photo A"></div>
+          <div class="slide"><img src="b.jpg.jpg" alt="Sayoni Photo B"></div>
+          <div class="slide"><img src="c.jpg.jpg" alt="Sayoni Photo C"></div>
+          <div class="slide"><img src="d.jpg.jpg" alt="Sayoni Photo D"></div>
+          <div class="slide"><img src="e.jpg.jpg" alt="Sayoni Photo E"></div>
+          <div class="slide"><img src="f.jpg.jpg" alt="Sayoni Photo F"></div>
+
+          <!-- Duplicate Set for Seamless Continuous Infinite Scrolling -->
+          <div class="slide"><img src="a.jpg.jpg" alt="Sayoni Photo A"></div>
+          <div class="slide"><img src="b.jpg.jpg" alt="Sayoni Photo B"></div>
+          <div class="slide"><img src="c.jpg.jpg" alt="Sayoni Photo C"></div>
+          <div class="slide"><img src="d.jpg.jpg" alt="Sayoni Photo D"></div>
+          <div class="slide"><img src="e.jpg.jpg" alt="Sayoni Photo E"></div>
+          <div class="slide"><img src="f.jpg.jpg" alt="Sayoni Photo F"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gift Box Interactive Section -->
+    <section class="gift-section">
+      <h2 class="section-title">A Gift For You</h2>
+      <p>Tap the gift box to reveal a special message!</p>
+      
+      <div class="gift-box-container" onclick="openGift()">
+        <div class="gift-box">
+          <div class="lid"></div>
+          <div class="box"></div>
+          <div class="ribbon"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reveal Heart / Letter Action Section -->
+    <section class="letter-trigger-section">
+      <button id="openHeartBtn" class="btn-heart" onclick="toggleLetter()">
+        <span class="icon">💖</span> Open My Heart
+      </button>
+
+      <!-- Hidden Letter Container -->
+      <div id="letterSection" class="letter-container hidden">
+        <div class="letter-card">
+          <h2 class="letter-title">A Letter For You</h2>
+          <div class="letter-body">
+            <p>Dear Sayoni,</p>
+            <p>💌 Happy Birthday Sayoni! 🎂🌸 Today is a very special day for you, and it is special to me as well. On this beautiful day, I just want to wish that you always stay happy, healthy, and may every dream of yours come true.</p>
+            <p>I just want to say one thing—I will always respect you, support you whenever I can, and sincerely pray for your happiness.</p>
+            <p>May each new year of your life bring you more success, more joy, and countless beautiful memories. Most importantly, may your beautiful smile never fade.</p>
+            <p>Once again, Happy Birthday Sayoni! 🌸 May every day of your life be filled with love, happiness, and unforgettable moments.</p>
+            <p>Take care of yourself, always. ❤️</p>
+            <p class="love-tag">I Love You Forever.</p>
+          </div>
+          <div class="letter-signature">
+            <span>With all my heart,</span>
+            <h3>Jit Mondal</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Made with ❤️ by Jit Mondal for Sayoni</p>
+    </footer>
+
+  </div>
+
+  <!-- Custom Alert Modal (Glassmorphism Style) -->
+  <div id="customAlert" class="alert-overlay hidden">
+    <div class="alert-box">
+      <div class="alert-icon">🎁✨</div>
+      <p id="alertMessage"></p>
+      <button class="btn-primary" onclick="closeAlert()">Close</button>
+    </div>
+  </div>
+
+  <!-- Background Audio Player (Updated with exact filenames) -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="bg-music.mp3.wav" type="audio/wav">
+    <source src="bg-music.mp3" type="audio/mpeg">
+    Your browser does not support the audio element.
+  </audio>
+
+  <!-- Floating Music Control Button -->
+  <button id="musicToggleBtn" class="music-btn hidden" onclick="toggleMusic()">
+    🎵
+  </button>
+
+  <!-- Interactive Love Strings Script -->
+  <script type="module">
+    import {
+      lerp,
+      getPointsForGridId,
+      getEdgeIdsForGridId,
+      getPointID,
+      hash,
+      smoothstep
+    } from "https://codepen.io/shubniggurath/pen/OPyPdmm.js";
+
+    const dpr = window.devicePixelRatio || 1;
+    let fullCode = `HAPPY BIRTHDAY SAYONI,MANY MANY HAPPY RETURNS OF THE DAY\n`.repeat(50);
+
+    const container = document.getElementById('strings-container');
+    const w = Math.min(380, window.innerWidth - 40), h = Math.min(380, window.innerHeight - 100);
+    const CONFIG = {
+      awidth: w,
+      aheight: h,
+      gridW: Math.min(40, Math.floor(w/10)),
+      gridH: Math.min(40, Math.floor(w/5)),
+      gravity: .2,
+      damping: .99,
+      iterationsPerFrame: 5,
+      compressFactor: .02,
+      stretchFactor: 1.1,
+      mouseSize: 4000,
+      mouseStrength: 4,
+      contain: false,
+      randomSolve: false
+    };
+    CONFIG.cellWidth = CONFIG.awidth/(CONFIG.gridW-1);
+    CONFIG.cellHeight = CONFIG.aheight/(CONFIG.gridH-1);
+
+    let rafID, input, c;
+    function initLoveStrings() {
+      const { awidth: width, aheight: height, gridW, gridH, cellWidth, cellHeight, iterationsPerFrame, compressFactor, stretchFactor } = CONFIG;
+
+      const charCanvases = {};
+      const fontSize = Math.max(11, cellHeight * 1.1);
+      const boxSize = Math.ceil(fontSize * 1.4);
+
+      for (const ch of new Set(fullCode)) {
+        if (ch === ' ' || ch === '\n') continue;
+        const off = document.createElement('canvas');
+        off.width = boxSize * dpr;
+        off.height = boxSize * dpr;
+        
+        const octx = off.getContext('2d');
+        octx.scale(dpr, dpr);
+        octx.font = `bold ${fontSize}px monospace`;
+        octx.textAlign = 'center';
+        octx.textBaseline = 'middle';
+        octx.fillStyle = '#ff758f';
+        octx.shadowColor = '#ff4d6d';
+        octx.shadowBlur = 4;
+        octx.fillText(ch, boxSize / 2, boxSize / 2);
+        
+        charCanvases[ch] = off;
+        charCanvases[ch].logicalSize = boxSize; 
+      }
+
+      c = document.createElement('canvas');
+      container.innerHTML = '';
+      container.appendChild(c);
+      
+      c.width = width * dpr;
+      c.height = height * dpr;
+      c.style.width = width + 'px';
+      c.style.height = height + 'px';
+      
+      const ctx = c.getContext('2d');
+      const particles = [];
+      const constraints = [];
+
+      input = new Input({ c, particles, container });
+
+      for(let i=0; i<gridW; i++) {
+        for(let j=0; j<gridH; j++) {
+          let x = i*cellWidth;
+          let y = j*cellHeight;
+
+          const id = getPointID(j, i, gridH);
+          const pinned = j === 0;
+
+          const charIndex = (i + j * gridW) % fullCode.length;
+          const char = fullCode[charIndex] || ' ';
+
+          const particle = new Particle({ x, y, pinned, id, char });
+          particles.push(particle);
+        }
+      }
+
+      for(let i=0; i<gridW; i++) {
+        for(let j=0; j<gridH; j++) {
+          const id = getPointID(j, i, gridH);
+          const p = particles[id];
+
+          if(j < gridH-1) {
+            const bottomP = particles[getPointID(j+1, i, gridH)];
+            const con = new Constraint({p1: p, p2: bottomP, length: cellHeight, id: id+gridW*gridH, compressFactor, stretchFactor});
+            constraints.push(con);
+            p.downConstraint = con;
+          }
+          if(i < gridW-1) {
+            const rightP = particles[getPointID(j, i+1, gridH)];
+            const hc = new Constraint({
+              p1: p, p2: rightP, length: cellWidth, id: id+gridW*gridH*2, compressFactor: 0.6, stretchFactor: 4, isSpacer: true
+            });
+            constraints.push(hc);
+          }
+        }
+      }
+
+      function drawCode() {
+        particles.forEach(p => {
+          if (p.char && p.char !== " " && p.char !== "\n") {
+            const constraint = p.downConstraint;
+            let angle = 0;
+            const img = charCanvases[p.char];
+            if (!img) return;
+            
+            const logicalSize = img.logicalSize;
+            const half = logicalSize / 2;
+
+            let cos = 1, sin = 0;
+            if (constraint) {
+              const dx = constraint.p2.pos.x - constraint.p1.pos.x;
+              const dy = constraint.p2.pos.y - constraint.p1.pos.y;
+              angle = Math.atan2(dy, dx) - Math.PI / 2;
+              cos = Math.cos(angle);
+              sin = Math.sin(angle);
+            }
+
+            ctx.setTransform(
+              cos * dpr, sin * dpr, 
+              -sin * dpr, cos * dpr, 
+              p.pos.x * dpr, 
+              p.pos.y * dpr
+            );
+            
+            ctx.drawImage(img, -half, -half, logicalSize, logicalSize);
+          }
+        });
+      }
+
+      let lastDelta = 0;
+      function runloop(delta) {
+        rafID = requestAnimationFrame(runloop);
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0,0,c.width,c.height);
+
+        particles.forEach(p => p.update(delta - lastDelta));
+        lastDelta = delta;
+
+        for(let i=0; i<iterationsPerFrame; i++) {
+          for(let j=0; j<constraints.length; j++) constraints[j].solve();
+        }
+
+        drawCode();
+      }
+      rafID = requestAnimationFrame(runloop);
+    }
+
+    class Input {
+      constructor({ c, particles, container }) {
+        this.c = c; this.particles = particles; this.container = container;
+        this.mousePos = new Vec2();
+        this.grabRadius = 25;
+        this.grabbedParticle = null;
+        this.bind();
+      }
+      getPos(e) {
+        const rect = this.c.getBoundingClientRect();
+        return {
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top
+        };
+      }
+      pointerdown(e) {
+        const pos = this.getPos(e);
+        this.mousePos.x = pos.x;
+        this.mousePos.y = pos.y;
+
+        for (const p of this.particles) {
+          if (this.mousePos.subtractNew(p.pos).length < this.grabRadius) {
+            this.grabbedParticle = p;
+            this.grabbedParticle.originalPinnedState = this.grabbedParticle.pinned;
+            this.grabbedParticle.pinned = true;
+            break;
+          }
+        }
+      }
+      pointerup() {
+        if (this.grabbedParticle) {
+          this.grabbedParticle.pinned = this.grabbedParticle.originalPinnedState;
+          this.grabbedParticle = null;
+        }
+      }
+      pointermove(e) {
+        const pos = this.getPos(e);
+        this.mousePos.x = pos.x;
+        this.mousePos.y = pos.y;
+
+        if (this.grabbedParticle) {
+          this.grabbedParticle.pos.reset(this.mousePos.x, this.mousePos.y);
+          this.grabbedParticle.oldPos.reset(this.mousePos.x, this.mousePos.y);
+        }
+        for (const p of this.particles) {
+          const diff = this.mousePos.subtractNew(p.pos);
+          const ls = diff.lengthSquared;
+          if(ls < CONFIG.mouseSize) {
+            const a = diff.angle - Math.PI;
+            const strength = smoothstep(CONFIG.mouseSize, -2000, ls)*CONFIG.mouseStrength/300;
+            const force = new Vec2(Math.cos(a)*strength, Math.sin(a)*strength);
+            p.applyForce(force);
+          }
+        }
+      }
+      bind() {
+        this.c.addEventListener('pointerdown', this.pointerdown.bind(this));
+        window.addEventListener('pointerup', this.pointerup.bind(this));
+        this.c.addEventListener('pointermove', this.pointermove.bind(this));
+      }
+    }
+
+    class Vec2 {
+      constructor(x=0, y=0) { this.reset(x,y); }
+      reset(x=0, y=0) { this.x = x; this.y = y; }
+      clone() { return new Vec2(this.x, this.y); }
+      add(v) { this.x += v.x; this.y += v.y; return this; }
+      subtract(v) { this.x -= v.x; this.y -= v.y; return this; }
+      subtractNew(v) { return this.clone().subtract(v); }
+      get lengthSquared() { return this.x**2 + this.y**2; }
+      get length() { return Math.hypot(this.x, this.y); }
+      get angle() { return Math.atan2(this.y, this.x); }
+    }
+
+    class Particle {
+      constructor({x, y, pinned, id, char}={}) {
+        this.pos = new Vec2(x, y);
+        this.oldPos = new Vec2(x, y);
+        this.velocity = new Vec2();
+        this.acceleration = new Vec2();
+        this.pinned = pinned;
+        this.id = id;
+        this.char = char;
+        this.gravityVec = new Vec2();
+      }
+      update(delta) {
+        if(this.pinned) return;
+        this.velocity.reset(
+          (this.pos.x - this.oldPos.x) * CONFIG.damping,
+          (this.pos.y - this.oldPos.y) * CONFIG.damping
+        );
+        this.oldPos.reset(this.pos.x, this.pos.y);
+        const dd = delta**2;
+        this.gravityVec.reset(0, CONFIG.gravity/dd);
+        this.applyForce(this.gravityVec);
+        this.pos.x += this.velocity.x + this.acceleration.x * dd;
+        this.pos.y += this.velocity.y + this.acceleration.y * dd;
+        this.acceleration.reset();
+      }
+      applyForce(v) { this.acceleration.add(v); }
+    }
+
+    class Constraint {
+      constructor({p1, p2, length, compressFactor, stretchFactor}) {
+        this.p1 = p1; this.p2 = p2; this.length = length;
+        this.minLength = length * compressFactor;
+        this.maxLength = length * stretchFactor;
+      }
+      solve() {
+        const dx = this.p2.pos.x - this.p1.pos.x;
+        const dy = this.p2.pos.y - this.p1.pos.y;
+        const distance = Math.hypot(dx, dy);
+        if (distance == 0) return;
+
+        let targetLength = this.length;
+        if (distance < this.minLength) targetLength = this.minLength;
+        else if (distance > this.maxLength) targetLength = this.maxLength;
+        else return;
+
+        const difference = targetLength - distance;
+        const percent = difference / distance / 2;
+        const offsetX = dx * percent;
+        const offsetY = dy * percent;
+
+        if (!this.p1.pinned) { this.p1.pos.x -= offsetX; this.p1.pos.y -= offsetY; }
+        if (!this.p2.pinned) { this.p2.pos.x += offsetX; this.p2.pos.y += offsetY; }
+      }
+    }
+
+    window.initLoveStrings = initLoveStrings;
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
